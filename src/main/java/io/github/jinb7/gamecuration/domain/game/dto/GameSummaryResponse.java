@@ -4,7 +4,7 @@ import lombok.Getter;
 
 @Getter
 public class GameSummaryResponse {
-    private long appId;
+    private int appId;
     private String name;
     private String nameKo;
 }
