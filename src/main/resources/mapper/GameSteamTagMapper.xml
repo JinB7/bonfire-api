@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="io.github.jinb7.gamecuration.domain.game.mapper.GameSteamTagMapper">
+    <insert id="insertAll">
+        INSERT INTO game_steam_tags (app_id, tag_id, weight)
+        SELECT v.app_id, v.tag_id, v.weight
+        FROM (VALUES
+        <foreach collection="tags" item="t" separator=",">
+            (#{t.appId}, #{t.tagId}, #{t.weight})
+        </foreach>
+        ) AS v(app_id, tag_id, weight)
+        JOIN steam_tags st ON st.tag_id = v.tag_id
+        ON CONFLICT (app_id, tag_id) DO NOTHING
+    </insert>
+</mapper>

@@ -16,7 +16,6 @@ public class GameService {
         return gameMapper.findAllGames();
     }
 
-
     public List<GameSummaryResponse> getAutocompleteGames(String keyword) {
         if (keyword == null || keyword.isBlank()) {
             return List.of();

@@ -26,5 +26,9 @@
             app_id
         LIMIT 6
     </select>
+    
+    <select id="existsByAppId" resultType="boolean">
+        SELECT EXISTS (SELECT 1 FROM games WHERE app_id = #{appId})
+    </select>
 
 </mapper>

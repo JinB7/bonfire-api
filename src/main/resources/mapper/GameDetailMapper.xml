@@ -10,4 +10,10 @@
         WHERE app_id = #{appId}
     </select>
 
+    <insert id="insert">
+        INSERT INTO game_details (app_id, short_description, header_image_url)
+        VALUES (#{appId}, #{shortDescription}, #{headerImageUrl})
+        ON CONFLICT (app_id) DO NOTHING
+    </insert>
+
 </mapper>

@@ -11,4 +11,6 @@ public interface GameMapper {
     List<GameSummaryResponse> findAllGames();
 
     List<GameSummaryResponse> findGamesByKeyword(@Param("keyword") String keyword);
+
+    boolean existsByAppId(@Param("appId") int appId);
 }
