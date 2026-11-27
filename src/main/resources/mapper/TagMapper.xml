@@ -7,6 +7,7 @@
             resultType="io.github.jinb7.gamecuration.domain.game.dto.TagAxisRow">
         SELECT a.id   AS axis_id,
                a.name AS axis_name,
+               a.max_select AS axis_max_select,
                t.id   AS tag_id,
                t.name AS tag_name
         FROM tag_axes AS a

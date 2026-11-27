@@ -6,6 +6,7 @@ import lombok.Getter;
 public class TagAxisRow {
     private int axisId;
     private String axisName;
+    private int axisMaxSelect;
     private int tagId;
     private String tagName;
 }

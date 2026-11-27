@@ -24,7 +24,7 @@ public class TagService {
         for (TagAxisRow row : rows) {
             if (!axes.containsKey(row.getAxisId())) {
                 axes.put(row.getAxisId(),
-                        new TagAxisResponse(row.getAxisId(), row.getAxisName(), new ArrayList<>()));
+                        new TagAxisResponse(row.getAxisId(), row.getAxisName(), row.getAxisMaxSelect(), new ArrayList<>()));
             }
 
             axes.get(row.getAxisId())
