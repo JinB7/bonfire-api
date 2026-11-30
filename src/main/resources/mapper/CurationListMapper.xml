@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="io.github.jinb7.gamecuration.domain.game.mapper.CurationListMapper">
+
+    <insert id="insertCurationList" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO curation_list (user_id, title, intro)
+        VALUES (#{userId}, #{title}, #{intro})
+    </insert>
+
+    <insert id="insertCurationListTags">
+        INSERT INTO curation_list_tag (list_id, tag_id)
+        VALUES
+        <foreach collection="tagIds" item="tagId" separator=",">
+            (#{listId}, #{tagId})
+        </foreach>
+    </insert>
+
+    <insert id="insertCurationListGameItems">
+        INSERT INTO curation_list_item (list_id, app_id, comment, sort_order)
+        VALUES
+        <foreach collection="items" item="item" separator=",">
+            (#{item.listId}, #{item.appId}, #{item.comment}, #{item.sortOrder})
+        </foreach>
+    </insert>
+
+</mapper>

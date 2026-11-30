@@ -1,0 +1,16 @@
+package io.github.jinb7.gamecuration.domain.game.mapper;
+
+import io.github.jinb7.gamecuration.domain.game.dto.CurationList;
+import io.github.jinb7.gamecuration.domain.game.dto.CurationListGameItem;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
+
+@Mapper
+public interface CurationListMapper {
+    int insertCurationList(CurationList list);
+    int insertCurationListTags(@Param("listId") Integer listId,
+                               @Param("tagIds") List<Integer> tagIds);
+    int insertCurationListGameItems(@Param("items") List<CurationListGameItem> items);
+}
