@@ -3,6 +3,7 @@ package io.github.jinb7.gamecuration.domain.game.service;
 import io.github.jinb7.gamecuration.domain.game.dto.CurationList;
 import io.github.jinb7.gamecuration.domain.game.dto.CurationListCreateRequest;
 import io.github.jinb7.gamecuration.domain.game.dto.CurationListGameItem;
+import io.github.jinb7.gamecuration.domain.game.dto.CurationListSummaryResponse;
 import io.github.jinb7.gamecuration.domain.game.mapper.CurationListMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -29,4 +30,9 @@ public class CurationListService {
                 .toList();
         curationListMapper.insertCurationListGameItems(items);
     }
+
+    public List<CurationListSummaryResponse> getCurationLists() {
+        return curationListMapper.findCurationListSummaries();
+    }
+
 }

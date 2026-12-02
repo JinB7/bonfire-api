@@ -24,4 +24,46 @@
         </foreach>
     </insert>
 
+    <resultMap id="curationListSummaryMap"
+               type="io.github.jinb7.gamecuration.domain.game.dto.CurationListSummaryResponse">
+        <constructor>
+            <arg column="id" javaType="_int"/>
+            <arg column="title" javaType="string"/>
+            <arg column="intro" javaType="string"/>
+            <arg column="game_count" javaType="_int"/>
+            <arg column="header_image_url" javaType="string"/>
+            <arg column="preview_game_names" javaType="list"
+                 typeHandler="io.github.jinb7.gamecuration.global.mybatis.StringListTypeHandler"/>
+            <arg column="tag_names" javaType="list"
+                 typeHandler="io.github.jinb7.gamecuration.global.mybatis.StringListTypeHandler"/>
+        </constructor>
+    </resultMap>
+
+    <select id="findCurationListSummaries" resultMap="curationListSummaryMap">
+        SELECT
+            cl.id,
+            cl.title,
+            cl.intro,
+            (SELECT COUNT(*)
+               FROM curation_list_item cli
+              WHERE cli.list_id = cl.id) AS game_count,
+            (SELECT gd.header_image_url
+               FROM curation_list_item cli
+               JOIN game_details gd ON gd.app_id = cli.app_id
+              WHERE cli.list_id = cl.id
+              ORDER BY cli.sort_order
+              LIMIT 1) AS header_image_url,
+            (SELECT (array_agg(COALESCE(g.name_ko, g.name) ORDER BY cli.sort_order))[1:2]
+               FROM curation_list_item cli
+               JOIN games g ON g.app_id = cli.app_id
+              WHERE cli.list_id = cl.id) AS preview_game_names,
+            (SELECT array_agg(t.name)
+               FROM curation_list_tag clt
+               JOIN tags t ON t.id = clt.tag_id
+              WHERE clt.list_id = cl.id) AS tag_names
+        FROM curation_list cl
+        ORDER BY cl.created_at DESC
+        LIMIT 20
+    </select>
+
 </mapper>

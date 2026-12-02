@@ -1,16 +1,15 @@
 package io.github.jinb7.gamecuration.domain.game.controller;
 
 import io.github.jinb7.gamecuration.domain.game.dto.CurationListCreateRequest;
+import io.github.jinb7.gamecuration.domain.game.dto.CurationListSummaryResponse;
 import io.github.jinb7.gamecuration.domain.game.service.CurationListService;
 import io.github.jinb7.gamecuration.global.common.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/curation-lists")
@@ -23,5 +22,10 @@ public class CurationListController {
     public ApiResponse<Void> createCurationList(@Valid @RequestBody CurationListCreateRequest request) {
         curationListService.createCurationList(request);
         return ApiResponse.ok(null);
+    }
+
+    @GetMapping
+    public ApiResponse<List<CurationListSummaryResponse>> getCurationLists() {
+        return ApiResponse.ok(curationListService.getCurationLists());
     }
 }
