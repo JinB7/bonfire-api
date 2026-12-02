@@ -1,6 +1,7 @@
 package io.github.jinb7.gamecuration.domain.game.mapper;
 
 import io.github.jinb7.gamecuration.domain.game.dto.CurationList;
+import io.github.jinb7.gamecuration.domain.game.dto.CurationListDetailResponse;
 import io.github.jinb7.gamecuration.domain.game.dto.CurationListGameItem;
 import io.github.jinb7.gamecuration.domain.game.dto.CurationListSummaryResponse;
 import org.apache.ibatis.annotations.Mapper;
@@ -16,4 +17,6 @@ public interface CurationListMapper {
     int insertCurationListGameItems(@Param("items") List<CurationListGameItem> items);
 
     List<CurationListSummaryResponse> findCurationListSummaries();
+
+    CurationListDetailResponse findCurationListDetail(@Param("id") int id);
 }

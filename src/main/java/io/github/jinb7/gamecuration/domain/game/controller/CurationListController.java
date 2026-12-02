@@ -1,6 +1,7 @@
 package io.github.jinb7.gamecuration.domain.game.controller;
 
 import io.github.jinb7.gamecuration.domain.game.dto.CurationListCreateRequest;
+import io.github.jinb7.gamecuration.domain.game.dto.CurationListDetailResponse;
 import io.github.jinb7.gamecuration.domain.game.dto.CurationListSummaryResponse;
 import io.github.jinb7.gamecuration.domain.game.service.CurationListService;
 import io.github.jinb7.gamecuration.global.common.ApiResponse;
@@ -27,5 +28,10 @@ public class CurationListController {
     @GetMapping
     public ApiResponse<List<CurationListSummaryResponse>> getCurationLists() {
         return ApiResponse.ok(curationListService.getCurationLists());
+    }
+
+    @GetMapping("/{id}")
+    public ApiResponse<CurationListDetailResponse> getCurationListDetail(@PathVariable int id) {
+        return ApiResponse.ok(curationListService.getCurationListDetail(id));
     }
 }

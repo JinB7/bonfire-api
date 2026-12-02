@@ -66,4 +66,43 @@
         LIMIT 20
     </select>
 
+    <resultMap id="curationListDetailMap"
+               type="io.github.jinb7.gamecuration.domain.game.dto.CurationListDetailResponse">
+        <id     column="id"      property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="title"   property="title"/>
+        <result column="intro"   property="intro"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="tag_names" property="tagNames"
+                typeHandler="io.github.jinb7.gamecuration.global.mybatis.StringListTypeHandler"/>
+        <collection property="games"
+                    ofType="io.github.jinb7.gamecuration.domain.game.dto.CurationListItemResponse"
+                    notNullColumn="app_id">
+            <constructor>
+                <idArg column="app_id"            javaType="_int"/>
+                <arg   column="name"              javaType="string"/>
+                <arg   column="comment"           javaType="string"/>
+                <arg   column="header_image_url"  javaType="string"/>
+                <arg   column="short_description" javaType="string"/>
+            </constructor>
+        </collection>
+    </resultMap>
+
+    <select id="findCurationListDetail" resultMap="curationListDetailMap">
+        SELECT cl.id, cl.user_id, cl.title, cl.intro, cl.created_at,
+               cli.app_id, cli.comment,
+               COALESCE(g.name_ko, g.name) AS name,
+               gd.header_image_url, gd.short_description,
+               (SELECT array_agg(t.name)
+                  FROM curation_list_tag clt
+                  JOIN tags t ON t.id = clt.tag_id
+                 WHERE clt.list_id = cl.id) AS tag_names
+        FROM curation_list cl
+        LEFT JOIN curation_list_item cli ON cli.list_id = cl.id
+        LEFT JOIN games g                ON g.app_id = cli.app_id
+        LEFT JOIN game_details gd        ON gd.app_id = cli.app_id
+        WHERE cl.id = #{id}
+        ORDER BY cli.sort_order
+    </select>
+
 </mapper>
