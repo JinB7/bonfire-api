@@ -7,11 +7,11 @@ import io.github.jinb7.gamecuration.domain.game.mapper.GameMapper;
 import io.github.jinb7.gamecuration.external.steam.SteamClient;
 import io.github.jinb7.gamecuration.external.steam.SteamGameDetailConverter;
 import io.github.jinb7.gamecuration.external.steam.dto.SteamGetItemsResponse.StoreItem;
+import io.github.jinb7.gamecuration.global.exception.BusinessException;
+import io.github.jinb7.gamecuration.global.exception.ErrorCode;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @RequiredArgsConstructor
@@ -31,8 +31,8 @@ public class GameDetailService {
 
         // games에 없는 게임이면 404
         if (!gameMapper.existsByAppId(appId)) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "존재하지 않는 게임입니다. appId=" + appId);
+            throw new BusinessException(
+                    ErrorCode.GAME_NOT_FOUND, "존재하지 않는 게임입니다. appId=" + appId);
         }
 
         // Steam에서 가져와서 저장

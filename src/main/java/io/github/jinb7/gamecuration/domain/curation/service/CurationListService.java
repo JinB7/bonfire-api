@@ -4,11 +4,11 @@ import io.github.jinb7.gamecuration.domain.curation.dto.*;
 import io.github.jinb7.gamecuration.domain.curation.model.CurationList;
 import io.github.jinb7.gamecuration.domain.curation.model.CurationListItem;
 import io.github.jinb7.gamecuration.domain.curation.mapper.CurationListMapper;
+import io.github.jinb7.gamecuration.global.exception.BusinessException;
+import io.github.jinb7.gamecuration.global.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -39,8 +39,8 @@ public class CurationListService {
     public CurationListDetailResponse getCurationListDetail(int id) {
         CurationListDetailResponse detail = curationListMapper.findCurationListDetail(id);
         if (detail == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "존재하지 않는 큐레이션 리스트입니다. id=" + id);
+            throw new BusinessException(
+                    ErrorCode.CURATION_LIST_NOT_FOUND, "존재하지 않는 큐레이션 리스트입니다. id=" + id);
         }
         return detail;
     }

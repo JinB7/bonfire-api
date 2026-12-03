@@ -1,0 +1,27 @@
+package io.github.jinb7.gamecuration.global.exception;
+
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+
+@Getter
+@RequiredArgsConstructor
+public enum ErrorCode {
+
+    // 공통
+    // @Valid 검증 실패, 요청 JSON 형식 오류, 경로 변수 타입 불일치(/games/abc 등)
+    INVALID_INPUT(HttpStatus.BAD_REQUEST, "잘못된 입력입니다."),
+    // 따로 처리하지 않은 모든 예외 (DB 오류, Steam API 장애 등)
+    INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "서버 내부 오류가 발생했습니다."),
+
+    // 게임
+    // games 테이블에 없는 appId로 게임 상세 조회
+    GAME_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 게임입니다."),
+
+    // 큐레이션
+    // 존재하지 않는 id로 큐레이션 리스트 상세 조회
+    CURATION_LIST_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 큐레이션 리스트입니다.");
+
+    private final HttpStatus status;
+    private final String message;
+}
