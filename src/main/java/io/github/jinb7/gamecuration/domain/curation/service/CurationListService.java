@@ -1,7 +1,7 @@
-package io.github.jinb7.gamecuration.domain.game.service;
+package io.github.jinb7.gamecuration.domain.curation.service;
 
-import io.github.jinb7.gamecuration.domain.game.dto.*;
-import io.github.jinb7.gamecuration.domain.game.mapper.CurationListMapper;
+import io.github.jinb7.gamecuration.domain.curation.dto.*;
+import io.github.jinb7.gamecuration.domain.curation.mapper.CurationListMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

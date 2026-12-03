@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="io.github.jinb7.gamecuration.domain.game.mapper.CurationListMapper">
+<mapper namespace="io.github.jinb7.gamecuration.domain.curation.mapper.CurationListMapper">
 
     <insert id="insertCurationList" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
         INSERT INTO curation_list (user_id, title, intro)
@@ -25,7 +25,7 @@
     </insert>
 
     <resultMap id="curationListSummaryMap"
-               type="io.github.jinb7.gamecuration.domain.game.dto.CurationListSummaryResponse">
+               type="io.github.jinb7.gamecuration.domain.curation.dto.CurationListSummaryResponse">
         <constructor>
             <arg column="id" javaType="_int"/>
             <arg column="title" javaType="string"/>
@@ -67,7 +67,7 @@
     </select>
 
     <resultMap id="curationListDetailMap"
-               type="io.github.jinb7.gamecuration.domain.game.dto.CurationListDetailResponse">
+               type="io.github.jinb7.gamecuration.domain.curation.dto.CurationListDetailResponse">
         <id     column="id"      property="id"/>
         <result column="user_id" property="userId"/>
         <result column="title"   property="title"/>
@@ -76,7 +76,7 @@
         <result column="tag_names" property="tagNames"
                 typeHandler="io.github.jinb7.gamecuration.global.mybatis.StringListTypeHandler"/>
         <collection property="games"
-                    ofType="io.github.jinb7.gamecuration.domain.game.dto.CurationListItemResponse"
+                    ofType="io.github.jinb7.gamecuration.domain.curation.dto.CurationListItemResponse"
                     notNullColumn="app_id">
             <constructor>
                 <idArg column="app_id"            javaType="_int"/>

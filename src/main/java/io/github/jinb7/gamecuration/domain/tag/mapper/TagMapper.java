@@ -1,6 +1,6 @@
-package io.github.jinb7.gamecuration.domain.game.mapper;
+package io.github.jinb7.gamecuration.domain.tag.mapper;
 
-import io.github.jinb7.gamecuration.domain.game.dto.TagAxisRow;
+import io.github.jinb7.gamecuration.domain.tag.dto.TagAxisRow;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;

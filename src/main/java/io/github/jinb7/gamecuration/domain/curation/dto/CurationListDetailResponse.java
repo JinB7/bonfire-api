@@ -1,4 +1,4 @@
-package io.github.jinb7.gamecuration.domain.game.dto;
+package io.github.jinb7.gamecuration.domain.curation.dto;
 
 import lombok.Getter;
 

@@ -1,9 +1,9 @@
-package io.github.jinb7.gamecuration.domain.game.mapper;
+package io.github.jinb7.gamecuration.domain.curation.mapper;
 
-import io.github.jinb7.gamecuration.domain.game.dto.CurationList;
-import io.github.jinb7.gamecuration.domain.game.dto.CurationListDetailResponse;
-import io.github.jinb7.gamecuration.domain.game.dto.CurationListGameItem;
-import io.github.jinb7.gamecuration.domain.game.dto.CurationListSummaryResponse;
+import io.github.jinb7.gamecuration.domain.curation.dto.CurationList;
+import io.github.jinb7.gamecuration.domain.curation.dto.CurationListDetailResponse;
+import io.github.jinb7.gamecuration.domain.curation.dto.CurationListGameItem;
+import io.github.jinb7.gamecuration.domain.curation.dto.CurationListSummaryResponse;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 

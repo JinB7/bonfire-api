@@ -1,9 +1,9 @@
-package io.github.jinb7.gamecuration.domain.game.service;
+package io.github.jinb7.gamecuration.domain.tag.service;
 
-import io.github.jinb7.gamecuration.domain.game.dto.TagAxisResponse;
-import io.github.jinb7.gamecuration.domain.game.dto.TagAxisRow;
-import io.github.jinb7.gamecuration.domain.game.dto.TagResponse;
-import io.github.jinb7.gamecuration.domain.game.mapper.TagMapper;
+import io.github.jinb7.gamecuration.domain.tag.dto.TagAxisResponse;
+import io.github.jinb7.gamecuration.domain.tag.dto.TagAxisRow;
+import io.github.jinb7.gamecuration.domain.tag.dto.TagResponse;
+import io.github.jinb7.gamecuration.domain.tag.mapper.TagMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

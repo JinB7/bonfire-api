@@ -1,9 +1,9 @@
-package io.github.jinb7.gamecuration.domain.game.controller;
+package io.github.jinb7.gamecuration.domain.curation.controller;
 
-import io.github.jinb7.gamecuration.domain.game.dto.CurationListCreateRequest;
-import io.github.jinb7.gamecuration.domain.game.dto.CurationListDetailResponse;
-import io.github.jinb7.gamecuration.domain.game.dto.CurationListSummaryResponse;
-import io.github.jinb7.gamecuration.domain.game.service.CurationListService;
+import io.github.jinb7.gamecuration.domain.curation.dto.CurationListCreateRequest;
+import io.github.jinb7.gamecuration.domain.curation.dto.CurationListDetailResponse;
+import io.github.jinb7.gamecuration.domain.curation.dto.CurationListSummaryResponse;
+import io.github.jinb7.gamecuration.domain.curation.service.CurationListService;
 import io.github.jinb7.gamecuration.global.common.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

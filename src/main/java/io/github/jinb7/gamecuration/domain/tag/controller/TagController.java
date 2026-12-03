@@ -1,7 +1,7 @@
-package io.github.jinb7.gamecuration.domain.game.controller;
+package io.github.jinb7.gamecuration.domain.tag.controller;
 
-import io.github.jinb7.gamecuration.domain.game.dto.TagAxisResponse;
-import io.github.jinb7.gamecuration.domain.game.service.TagService;
+import io.github.jinb7.gamecuration.domain.tag.dto.TagAxisResponse;
+import io.github.jinb7.gamecuration.domain.tag.service.TagService;
 import io.github.jinb7.gamecuration.global.common.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -1,4 +1,4 @@
-package io.github.jinb7.gamecuration.domain.game.dto;
+package io.github.jinb7.gamecuration.domain.curation.dto;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
