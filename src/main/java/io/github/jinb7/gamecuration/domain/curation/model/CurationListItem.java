@@ -1,6 +1,6 @@
-package io.github.jinb7.gamecuration.domain.curation.dto;
+package io.github.jinb7.gamecuration.domain.curation.model;
 
-public record CurationListGameItem(
+public record CurationListItem(
         Integer listId,
         Integer appId,
         String comment,

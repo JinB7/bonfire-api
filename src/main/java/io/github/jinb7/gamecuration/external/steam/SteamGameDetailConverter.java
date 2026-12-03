@@ -1,9 +1,9 @@
 package io.github.jinb7.gamecuration.external.steam;
 
-import io.github.jinb7.gamecuration.domain.game.dto.GameDetailBundle;
-import io.github.jinb7.gamecuration.domain.game.dto.GameDetailSaveParam;
-import io.github.jinb7.gamecuration.domain.game.dto.GameScreenshotSaveParam;
-import io.github.jinb7.gamecuration.domain.game.dto.GameSteamTagSaveParam;
+import io.github.jinb7.gamecuration.domain.game.model.GameDetailBundle;
+import io.github.jinb7.gamecuration.domain.game.model.GameDetail;
+import io.github.jinb7.gamecuration.domain.game.model.GameScreenshot;
+import io.github.jinb7.gamecuration.domain.game.model.GameSteamTag;
 import io.github.jinb7.gamecuration.external.steam.dto.SteamGetItemsResponse.Screenshots;
 import io.github.jinb7.gamecuration.external.steam.dto.SteamGetItemsResponse.StoreItem;
 import org.springframework.beans.factory.annotation.Value;
@@ -36,7 +36,7 @@ public class SteamGameDetailConverter {
         );
     }
 
-    private GameDetailSaveParam toDetail(int appId, StoreItem item) {
+    private GameDetail toDetail(int appId, StoreItem item) {
         String shortDescription = item.basicInfo() == null
                 ? null
                 : item.basicInfo().shortDescription();
@@ -45,10 +45,10 @@ public class SteamGameDetailConverter {
                 ? null
                 : toImageUrl(item.assets().assetUrlFormat(), item.assets().header());
 
-        return new GameDetailSaveParam(appId, shortDescription, headerImageUrl);
+        return new GameDetail(appId, shortDescription, headerImageUrl);
     }
 
-    private List<GameScreenshotSaveParam> toScreenshots(int appId, StoreItem item) {
+    private List<GameScreenshot> toScreenshots(int appId, StoreItem item) {
         Screenshots screenshots = item.screenshots();
         if (screenshots == null) {
             return List.of();
@@ -58,7 +58,7 @@ public class SteamGameDetailConverter {
                         orEmpty(screenshots.allAgesScreenshots()).stream(),
                         orEmpty(screenshots.matureContentScreenshots()).stream())
                 .limit(MAX_SCREENSHOTS)
-                .map(s -> new GameScreenshotSaveParam(appId, s.ordinal(), toScreenshotUrl(s.filename())))
+                .map(s -> new GameScreenshot(appId, s.ordinal(), toScreenshotUrl(s.filename())))
                 .toList();
     }
 
@@ -80,9 +80,9 @@ public class SteamGameDetailConverter {
         return imageBaseUrl + filename;
     }
 
-    private List<GameSteamTagSaveParam> toTags(int appId, StoreItem item) {
+    private List<GameSteamTag> toTags(int appId, StoreItem item) {
         return orEmpty(item.tags()).stream()
-                .map(t -> new GameSteamTagSaveParam(appId, t.tagid(), t.weight()))
+                .map(t -> new GameSteamTag(appId, t.tagid(), t.weight()))
                 .toList();
     }
 

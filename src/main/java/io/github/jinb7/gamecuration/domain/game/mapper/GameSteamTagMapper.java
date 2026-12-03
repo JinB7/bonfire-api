@@ -1,6 +1,6 @@
 package io.github.jinb7.gamecuration.domain.game.mapper;
 
-import io.github.jinb7.gamecuration.domain.game.dto.GameSteamTagSaveParam;
+import io.github.jinb7.gamecuration.domain.game.model.GameSteamTag;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
@@ -8,5 +8,5 @@ import java.util.List;
 
 @Mapper
 public interface GameSteamTagMapper {
-    int insertAll(@Param("tags") List<GameSteamTagSaveParam> tags);
+    int insertAll(@Param("tags") List<GameSteamTag> tags);
 }

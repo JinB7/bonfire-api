@@ -16,7 +16,7 @@
         </foreach>
     </insert>
 
-    <insert id="insertCurationListGameItems">
+    <insert id="insertCurationListItems">
         INSERT INTO curation_list_item (list_id, app_id, comment, sort_order)
         VALUES
         <foreach collection="items" item="item" separator=",">

@@ -1,6 +1,6 @@
 package io.github.jinb7.gamecuration.domain.game.service;
 
-import io.github.jinb7.gamecuration.domain.game.dto.GameDetailBundle;
+import io.github.jinb7.gamecuration.domain.game.model.GameDetailBundle;
 import io.github.jinb7.gamecuration.domain.game.mapper.GameDetailMapper;
 import io.github.jinb7.gamecuration.domain.game.mapper.GameScreenshotMapper;
 import io.github.jinb7.gamecuration.domain.game.mapper.GameSteamTagMapper;

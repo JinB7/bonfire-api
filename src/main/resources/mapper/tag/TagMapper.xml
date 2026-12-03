@@ -4,7 +4,7 @@
 <mapper namespace="io.github.jinb7.gamecuration.domain.tag.mapper.TagMapper">
 
     <select id="findAllWithAxes"
-            resultType="io.github.jinb7.gamecuration.domain.tag.dto.TagAxisRow">
+            resultType="io.github.jinb7.gamecuration.domain.tag.model.TagAxisRow">
         SELECT a.id   AS axis_id,
                a.name AS axis_name,
                a.max_select AS axis_max_select,

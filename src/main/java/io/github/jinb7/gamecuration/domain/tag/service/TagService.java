@@ -1,7 +1,7 @@
 package io.github.jinb7.gamecuration.domain.tag.service;
 
 import io.github.jinb7.gamecuration.domain.tag.dto.TagAxisResponse;
-import io.github.jinb7.gamecuration.domain.tag.dto.TagAxisRow;
+import io.github.jinb7.gamecuration.domain.tag.model.TagAxisRow;
 import io.github.jinb7.gamecuration.domain.tag.dto.TagResponse;
 import io.github.jinb7.gamecuration.domain.tag.mapper.TagMapper;
 import lombok.RequiredArgsConstructor;

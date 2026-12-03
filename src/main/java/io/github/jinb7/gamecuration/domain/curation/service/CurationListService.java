@@ -1,6 +1,8 @@
 package io.github.jinb7.gamecuration.domain.curation.service;
 
 import io.github.jinb7.gamecuration.domain.curation.dto.*;
+import io.github.jinb7.gamecuration.domain.curation.model.CurationList;
+import io.github.jinb7.gamecuration.domain.curation.model.CurationListItem;
 import io.github.jinb7.gamecuration.domain.curation.mapper.CurationListMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -24,10 +26,10 @@ public class CurationListService {
         curationListMapper.insertCurationListTags(listId, request.tagIds());
 
 
-        List<CurationListGameItem> items = request.games().stream()
-                .map(game -> new CurationListGameItem(listId, game.appId(), game.comment(), game.sortOrder()))
+        List<CurationListItem> items = request.games().stream()
+                .map(game -> new CurationListItem(listId, game.appId(), game.comment(), game.sortOrder()))
                 .toList();
-        curationListMapper.insertCurationListGameItems(items);
+        curationListMapper.insertCurationListItems(items);
     }
 
     public List<CurationListSummaryResponse> getCurationLists() {
