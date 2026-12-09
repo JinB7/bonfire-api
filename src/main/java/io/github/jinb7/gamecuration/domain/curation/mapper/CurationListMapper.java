@@ -16,7 +16,9 @@ public interface CurationListMapper {
                                @Param("tagIds") List<Integer> tagIds);
     int insertCurationListItems(@Param("items") List<CurationListItem> items);
 
-    List<CurationListSummaryResponse> findCurationListSummaries();
+    List<CurationListSummaryResponse> findCurationListSummaries(@Param("cursorId") Integer cursorId,
+                                                                @Param("size") int size,
+                                                                @Param("tagIds") List<Integer> tagIds);
 
     CurationListDetailResponse findCurationListDetail(@Param("id") int id);
 }

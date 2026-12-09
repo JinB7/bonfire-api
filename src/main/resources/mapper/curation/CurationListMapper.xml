@@ -62,8 +62,39 @@
                JOIN tags t ON t.id = clt.tag_id
               WHERE clt.list_id = cl.id) AS tag_names
         FROM curation_list cl
-        ORDER BY cl.created_at DESC
-        LIMIT 20
+        <where>
+            <if test="cursorId != null">
+                <![CDATA[
+                AND (cl.created_at, cl.id) < (
+                    SELECT c.created_at, c.id
+                      FROM curation_list c
+                     WHERE c.id = #{cursorId}
+                )
+                ]]>
+            </if>
+            <if test="tagIds != null and !tagIds.isEmpty()">
+                AND cl.id IN (
+                    SELECT clt.list_id
+                      FROM curation_list_tag clt
+                      JOIN tags t ON clt.tag_id = t.id
+                     WHERE clt.tag_id IN
+                           <foreach collection="tagIds" item="tagId" open="(" separator="," close=")">
+                               #{tagId}
+                           </foreach>
+                     GROUP BY clt.list_id
+                    HAVING COUNT(DISTINCT t.axis_id) = (
+                        SELECT COUNT(DISTINCT st.axis_id)
+                          FROM tags st
+                         WHERE st.id IN
+                               <foreach collection="tagIds" item="tagId" open="(" separator="," close=")">
+                                   #{tagId}
+                               </foreach>
+                    )
+                )
+            </if>
+        </where>
+        ORDER BY cl.created_at DESC, cl.id DESC
+        LIMIT #{size}
     </select>
 
     <resultMap id="curationListDetailMap"

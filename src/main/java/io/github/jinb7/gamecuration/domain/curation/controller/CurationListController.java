@@ -5,6 +5,7 @@ import io.github.jinb7.gamecuration.domain.curation.dto.CurationListDetailRespon
 import io.github.jinb7.gamecuration.domain.curation.dto.CurationListSummaryResponse;
 import io.github.jinb7.gamecuration.domain.curation.service.CurationListService;
 import io.github.jinb7.gamecuration.global.common.ApiResponse;
+import io.github.jinb7.gamecuration.global.common.CursorPageResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -26,8 +27,10 @@ public class CurationListController {
     }
 
     @GetMapping
-    public ApiResponse<List<CurationListSummaryResponse>> getCurationLists() {
-        return ApiResponse.ok(curationListService.getCurationLists());
+    public ApiResponse<CursorPageResponse<CurationListSummaryResponse>> getCurationLists(
+            @RequestParam(required = false) Integer cursorId,
+            @RequestParam(required = false) List<Integer> tagIds) {
+        return ApiResponse.ok(curationListService.getCurationLists(cursorId, tagIds));
     }
 
     @GetMapping("/{id}")

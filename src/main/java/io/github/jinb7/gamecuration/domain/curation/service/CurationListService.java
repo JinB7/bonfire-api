@@ -4,6 +4,7 @@ import io.github.jinb7.gamecuration.domain.curation.dto.*;
 import io.github.jinb7.gamecuration.domain.curation.model.CurationList;
 import io.github.jinb7.gamecuration.domain.curation.model.CurationListItem;
 import io.github.jinb7.gamecuration.domain.curation.mapper.CurationListMapper;
+import io.github.jinb7.gamecuration.global.common.CursorPageResponse;
 import io.github.jinb7.gamecuration.global.exception.BusinessException;
 import io.github.jinb7.gamecuration.global.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CurationListService {
     private final CurationListMapper curationListMapper;
+    private static final int PAGE_SIZE = 20;
 
     @Transactional
     public void createCurationList(CurationListCreateRequest request) {
@@ -32,8 +34,16 @@ public class CurationListService {
         curationListMapper.insertCurationListItems(items);
     }
 
-    public List<CurationListSummaryResponse> getCurationLists() {
-        return curationListMapper.findCurationListSummaries();
+    public CursorPageResponse<CurationListSummaryResponse> getCurationLists(Integer cursorId, List<Integer> tagIds) {
+
+        List<CurationListSummaryResponse> rows =
+                curationListMapper.findCurationListSummaries(cursorId, PAGE_SIZE + 1, tagIds);
+
+        boolean hasNext = rows.size() > PAGE_SIZE;
+        List<CurationListSummaryResponse> items = hasNext ? rows.subList(0, PAGE_SIZE) : rows;
+        Integer nextCursor = hasNext ? items.getLast().id() : null;
+
+        return new CursorPageResponse<>(items, nextCursor, hasNext);
     }
 
     public CurationListDetailResponse getCurationListDetail(int id) {
