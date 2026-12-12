@@ -1,5 +1,7 @@
 package io.github.jinb7.gamecuration.domain.auth.service;
 
+import io.github.jinb7.gamecuration.domain.auth.mapper.MemberMapper;
+import io.github.jinb7.gamecuration.domain.auth.model.Member;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.oauth2.client.userinfo.DefaultOAuth2UserService;
@@ -8,13 +10,16 @@ import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
 
+import java.util.Map;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class CustomOAuth2UserService extends DefaultOAuth2UserService {
 
-    // TODO: 회원 테이블 생성 후 주석 해제
-    // private final MemberMapper memberMapper;
+    private static final String PROVIDER_KAKAO = "KAKAO";
+
+    private final MemberMapper memberMapper;
 
     @Override
     public OAuth2User loadUser(OAuth2UserRequest userRequest) throws OAuth2AuthenticationException {
@@ -22,17 +27,28 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
         OAuth2User oAuth2User = super.loadUser(userRequest);
 
         // 카카오 회원번호 (동의항목 없이도 항상 내려옴)
-        Long kakaoId = ((Number) oAuth2User.getAttributes().get("id")).longValue();
-        log.info("카카오 로그인 사용자 조회: kakaoId={}", kakaoId);
+        String providerId = oAuth2User.getName();
+        String email = extractEmail(oAuth2User);
 
-        // TODO: 회원 테이블 생성 후 주석 해제 - 회원번호로 조회하고, 없으면 가입
-        // Member member = memberMapper.findByKakaoId(kakaoId)
-        //         .orElseGet(() -> {
-        //             Member newMember = Member.create(kakaoId);
-        //             memberMapper.insert(newMember);
-        //             return newMember;
-        //         });
+        // 회원번호로 조회하고, 없으면 가입
+        Member member = memberMapper.findByProvider(PROVIDER_KAKAO, providerId)
+                .orElseGet(() -> {
+                    Member newMember = Member.create(PROVIDER_KAKAO, providerId, email);
+                    memberMapper.insert(newMember);
+                    return newMember;
+                });
+        log.info("카카오 로그인: memberId={}", member.getId());
 
         return oAuth2User;
+    }
+
+    // 미동의·미인증 이메일은 null 반환
+    private String extractEmail(OAuth2User user) {
+        if (!(user.getAttributes().get("kakao_account") instanceof Map<?, ?> account)) {
+            return null;
+        }
+        boolean verified = Boolean.TRUE.equals(account.get("is_email_valid"))
+                && Boolean.TRUE.equals(account.get("is_email_verified"));
+        return verified ? (String) account.get("email") : null;
     }
 }
