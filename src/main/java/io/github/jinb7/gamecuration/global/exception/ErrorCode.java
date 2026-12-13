@@ -20,7 +20,11 @@ public enum ErrorCode {
 
     // 큐레이션
     // 존재하지 않는 id로 큐레이션 리스트 상세 조회
-    CURATION_LIST_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 큐레이션 리스트입니다.");
+    CURATION_LIST_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 큐레이션 리스트입니다."),
+
+    // 인증
+    // 없거나 만료됐거나 이미 교체된 refresh token으로 재발급 요청
+    INVALID_REFRESH_TOKEN(HttpStatus.UNAUTHORIZED, "유효하지 않은 리프레시 토큰입니다.");
 
     private final HttpStatus status;
     private final String message;
