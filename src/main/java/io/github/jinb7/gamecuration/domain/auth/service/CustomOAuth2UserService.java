@@ -2,6 +2,7 @@ package io.github.jinb7.gamecuration.domain.auth.service;
 
 import io.github.jinb7.gamecuration.domain.auth.mapper.MemberMapper;
 import io.github.jinb7.gamecuration.domain.auth.model.Member;
+import io.github.jinb7.gamecuration.domain.auth.oauth2.CustomOAuth2User;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.oauth2.client.userinfo.DefaultOAuth2UserService;
@@ -39,7 +40,7 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
                 });
         log.info("카카오 로그인: memberId={}", member.getId());
 
-        return oAuth2User;
+        return new CustomOAuth2User(oAuth2User, member.getId());
     }
 
     // 미동의·미인증 이메일은 null 반환

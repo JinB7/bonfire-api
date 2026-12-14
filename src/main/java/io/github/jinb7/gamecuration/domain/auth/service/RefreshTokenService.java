@@ -27,7 +27,7 @@ public class RefreshTokenService {
     private final JwtProperties jwtProperties;
 
     // 로그인 성공 시: 새 토큰을 저장하고 원본 토큰 반환
-    public String issue(Long memberId) {
+    public String createRefreshToken(Long memberId) {
         String token = generateToken();
         OffsetDateTime expiresAt = OffsetDateTime.now().plus(jwtProperties.refreshTokenExpiration());
 

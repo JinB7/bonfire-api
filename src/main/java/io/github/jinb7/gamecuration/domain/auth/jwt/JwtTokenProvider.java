@@ -1,4 +1,4 @@
-package io.github.jinb7.gamecuration.domain.auth.service;
+package io.github.jinb7.gamecuration.domain.auth.jwt;
 
 import io.github.jinb7.gamecuration.global.config.JwtProperties;
 import lombok.RequiredArgsConstructor;
