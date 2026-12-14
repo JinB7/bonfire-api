@@ -23,6 +23,8 @@ public enum ErrorCode {
     CURATION_LIST_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 큐레이션 리스트입니다."),
 
     // 인증
+    // 로그인이 필요한 API에 토큰이 없거나 유효하지 않음
+    UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "로그인이 필요합니다."),
     // 없거나 만료됐거나 이미 교체된 refresh token으로 재발급 요청
     INVALID_REFRESH_TOKEN(HttpStatus.UNAUTHORIZED, "유효하지 않은 리프레시 토큰입니다.");
 
