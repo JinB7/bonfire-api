@@ -11,7 +11,6 @@ import org.springframework.web.util.WebUtils;
 @Component
 public class CookieBearerTokenResolver implements BearerTokenResolver {
 
-    private static final String ACCESS_TOKEN_COOKIE = "access_token";
     private static final String AUTH_PATH = "/api/auth/";
 
     // null을 반환하면 토큰 없는 요청으로 처리
@@ -22,7 +21,7 @@ public class CookieBearerTokenResolver implements BearerTokenResolver {
             return null;
         }
 
-        Cookie cookie = WebUtils.getCookie(request, ACCESS_TOKEN_COOKIE);
+        Cookie cookie = WebUtils.getCookie(request, TokenCookieProvider.ACCESS_TOKEN_COOKIE);
         if (cookie == null || !StringUtils.hasText(cookie.getValue())) {
             return null;
         }
