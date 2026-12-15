@@ -22,6 +22,10 @@ public enum ErrorCode {
     // 존재하지 않는 id로 큐레이션 리스트 상세 조회
     CURATION_LIST_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 큐레이션 리스트입니다."),
 
+    // 회원
+    // 토큰은 유효하지만 회원이 존재하지 않음 (탈퇴 등)
+    MEMBER_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 회원입니다."),
+
     // 인증
     // 로그인이 필요한 API에 토큰이 없거나 유효하지 않음
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "로그인이 필요합니다."),

@@ -1,4 +1,4 @@
-package io.github.jinb7.gamecuration.domain.auth.model;
+package io.github.jinb7.gamecuration.domain.member.model;
 
 import lombok.AccessLevel;
 import lombok.Getter;

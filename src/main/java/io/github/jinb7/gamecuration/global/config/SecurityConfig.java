@@ -37,6 +37,8 @@ public class SecurityConfig {
                         // 서버 오류가 401로 바뀌지 않도록 에러 응답 처리는 허용
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
+                        // 내 정보 조회는 GET이지만 로그인 필요 (아래 GET 허용보다 먼저 검사)
+                        .requestMatchers("/api/v1/members/me").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/v1/**").permitAll()
                         // 큐레이션 생성은 비회원도 가능
                         .requestMatchers(HttpMethod.POST, "/api/v1/curation-lists").permitAll()

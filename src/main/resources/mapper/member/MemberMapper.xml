@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="io.github.jinb7.gamecuration.domain.auth.mapper.MemberMapper">
+<mapper namespace="io.github.jinb7.gamecuration.domain.member.mapper.MemberMapper">
 
     <select id="findByProvider"
-            resultType="io.github.jinb7.gamecuration.domain.auth.model.Member">
+            resultType="io.github.jinb7.gamecuration.domain.member.model.Member">
         SELECT id, provider, provider_id, email, created_at
           FROM member
          WHERE provider = #{provider}
@@ -16,5 +16,12 @@
         INSERT INTO member (provider, provider_id, email)
         VALUES (#{provider}, #{providerId}, #{email})
     </insert>
+
+    <select id="findById"
+            resultType="io.github.jinb7.gamecuration.domain.member.model.Member">
+        SELECT id, provider, provider_id, email, created_at
+          FROM member
+         WHERE id = #{id}
+    </select>
 
 </mapper>

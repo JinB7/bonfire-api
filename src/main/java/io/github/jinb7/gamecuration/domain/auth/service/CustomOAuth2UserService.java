@@ -1,7 +1,7 @@
 package io.github.jinb7.gamecuration.domain.auth.service;
 
-import io.github.jinb7.gamecuration.domain.auth.mapper.MemberMapper;
-import io.github.jinb7.gamecuration.domain.auth.model.Member;
+import io.github.jinb7.gamecuration.domain.member.mapper.MemberMapper;
+import io.github.jinb7.gamecuration.domain.member.model.Member;
 import io.github.jinb7.gamecuration.domain.auth.oauth2.CustomOAuth2User;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
