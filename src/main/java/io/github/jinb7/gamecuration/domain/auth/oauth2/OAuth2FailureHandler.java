@@ -21,6 +21,7 @@ public class OAuth2FailureHandler extends SimpleUrlAuthenticationFailureHandler 
     public OAuth2FailureHandler(@Value("${app.frontend-url}") String frontendUrl) {
         // 예: http://localhost:3000?error=login_failed
         this.failureUrl = UriComponentsBuilder.fromUriString(frontendUrl)
+                .path("/login")
                 .queryParam("error", "login_failed")
                 .toUriString();
     }
