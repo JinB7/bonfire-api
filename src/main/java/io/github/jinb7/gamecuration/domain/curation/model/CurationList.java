@@ -6,12 +6,12 @@ import lombok.Getter;
 public class CurationList {
 
     private Integer id;
-    private Integer userId;
+    private Long memberId; // 비회원이면 null
     private String title;
     private String intro;
 
-    public CurationList(Integer userId, String title, String intro) {
-        this.userId = userId;
+    public CurationList(Long memberId, String title, String intro) {
+        this.memberId = memberId;
         this.title = title;
         this.intro = intro;
     }

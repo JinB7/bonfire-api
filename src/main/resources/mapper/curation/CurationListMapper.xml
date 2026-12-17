@@ -4,8 +4,8 @@
 <mapper namespace="io.github.jinb7.gamecuration.domain.curation.mapper.CurationListMapper">
 
     <insert id="insertCurationList" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
-        INSERT INTO curation_list (user_id, title, intro)
-        VALUES (#{userId}, #{title}, #{intro})
+        INSERT INTO curation_list (member_id, title, intro)
+        VALUES (#{memberId}, #{title}, #{intro})
     </insert>
 
     <insert id="insertCurationListTags">
@@ -100,7 +100,7 @@
     <resultMap id="curationListDetailMap"
                type="io.github.jinb7.gamecuration.domain.curation.dto.CurationListDetailResponse">
         <id     column="id"      property="id"/>
-        <result column="user_id" property="userId"/>
+        <result column="member_id" property="memberId"/>
         <result column="title"   property="title"/>
         <result column="intro"   property="intro"/>
         <result column="created_at" property="createdAt"/>
@@ -120,7 +120,7 @@
     </resultMap>
 
     <select id="findCurationListDetail" resultMap="curationListDetailMap">
-        SELECT cl.id, cl.user_id, cl.title, cl.intro, cl.created_at,
+        SELECT cl.id, cl.member_id, cl.title, cl.intro, cl.created_at,
                cli.app_id, cli.comment,
                COALESCE(g.name_ko, g.name) AS name,
                gd.header_image_url, gd.short_description,

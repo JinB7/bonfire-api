@@ -8,7 +8,7 @@ import java.util.List;
 @Getter
 public class CurationListDetailResponse {
     private int id;
-    private Integer userId;
+    private Long memberId;
     private String title;
     private String intro;
     private OffsetDateTime createdAt;
