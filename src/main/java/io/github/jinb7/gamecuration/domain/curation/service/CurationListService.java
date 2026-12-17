@@ -20,8 +20,8 @@ public class CurationListService {
     private static final int PAGE_SIZE = 20;
 
     @Transactional
-    public void createCurationList(CurationListCreateRequest request) {
-        CurationList curationList = new CurationList(null, request.title(), request.intro());
+    public void createCurationList(Long memberId, CurationListCreateRequest request) {
+        CurationList curationList = new CurationList(memberId, request.title(), request.intro());
         curationListMapper.insertCurationList(curationList);
         Integer listId = curationList.getId();
 

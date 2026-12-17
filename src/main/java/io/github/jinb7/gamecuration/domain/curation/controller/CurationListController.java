@@ -9,6 +9,8 @@ import io.github.jinb7.gamecuration.global.common.CursorPageResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,8 +23,9 @@ public class CurationListController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ApiResponse<Void> createCurationList(@Valid @RequestBody CurationListCreateRequest request) {
-        curationListService.createCurationList(request);
+    public ApiResponse<Void> createCurationList(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody CurationListCreateRequest request) {
+        Long memberId = jwt != null ? Long.valueOf(jwt.getSubject()) : null; // 비회원이면 null
+        curationListService.createCurationList(memberId, request);
         return ApiResponse.ok(null);
     }
 
