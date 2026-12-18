@@ -1,0 +1,10 @@
+.git
+.gradle
+.idea
+.claude
+build
+HELP.md
+.mcp.json
+
+**/application-local.yaml
+**/application-local.yml
