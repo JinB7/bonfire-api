@@ -42,3 +42,7 @@ application-local.yml
 
 ### MCP (local IDE integration) ###
 .mcp.json
+
+### Secrets ###
+.env
+*.pem

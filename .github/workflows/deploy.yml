@@ -1,0 +1,58 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  IMAGE: 011550653770.dkr.ecr.ap-northeast-2.amazonaws.com/bonfire-api:${{ github.sha }}
+  INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: AWS 로그인 (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-northeast-2
+
+      - name: ECR 로그인
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: 이미지 빌드 후 ECR에 올리기
+        run: |
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+
+      - name: EC2에서 deploy.sh 실행
+        run: |
+          ID=$(aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name AWS-RunShellScript \
+            --parameters "commands=/opt/bonfire/deploy.sh $GITHUB_SHA" \
+            --query Command.CommandId --output text)
+
+          # 배포가 끝날 때까지 5초마다 확인
+          STATUS=Pending
+          while [[ "$STATUS" =~ ^(Pending|InProgress|Delayed)$ ]]; do
+            sleep 5
+            STATUS=$(aws ssm get-command-invocation \
+              --command-id "$ID" --instance-id "$INSTANCE_ID" \
+              --query Status --output text)
+          done
+
+          # deploy.sh 결과 출력
+          aws ssm get-command-invocation \
+            --command-id "$ID" --instance-id "$INSTANCE_ID" \
+            --query '[StandardOutputContent, StandardErrorContent]' --output text
+
+          [ "$STATUS" = "Success" ]

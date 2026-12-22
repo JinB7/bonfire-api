@@ -1,0 +1,17 @@
+services:
+  api:
+    image: 011550653770.dkr.ecr.ap-northeast-2.amazonaws.com/bonfire-api:${IMAGE_TAG}
+    container_name: bonfire-api
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 15s
+      start_period: 90s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
