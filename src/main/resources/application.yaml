@@ -24,10 +24,26 @@ spring:
             user-info-uri: https://kapi.kakao.com/v2/user/me
             user-name-attribute: id
 
+server:
+  # nginx가 넘긴 X-Forwarded-* 헤더로 원래 scheme·host 복원 (카카오 redirect-uri의 {baseUrl})
+  forward-headers-strategy: native
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
 mybatis:
   mapper-locations: classpath:mapper/**/*.xml
   configuration:
     map-underscore-to-camel-case: true
+
+steam:
+  image-base-url: https://shared.akamai.steamstatic.com/store_item_assets/
 
 jwt:
   secret: ${JWT_SECRET}

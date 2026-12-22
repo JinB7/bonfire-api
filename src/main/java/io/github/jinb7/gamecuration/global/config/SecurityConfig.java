@@ -36,6 +36,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // 서버 오류가 401로 바뀌지 않도록 에러 응답 처리는 허용
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        // 컨테이너 헬스체크용 (다른 actuator 경로는 비공개)
+                        .requestMatchers("/actuator/health").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
                         // 내 정보 조회는 GET이지만 로그인 필요 (아래 GET 허용보다 먼저 검사)
                         .requestMatchers("/api/v1/members/me").authenticated()
