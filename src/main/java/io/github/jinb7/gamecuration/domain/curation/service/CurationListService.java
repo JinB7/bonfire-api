@@ -46,12 +46,24 @@ public class CurationListService {
         return new CursorPageResponse<>(items, nextCursor, hasNext);
     }
 
-    public CurationListDetailResponse getCurationListDetail(int id) {
-        CurationListDetailResponse detail = curationListMapper.findCurationListDetail(id);
+    public CurationListDetailResponse getCurationListDetail(Long memberId, int id) {
+        CurationListDetailResponse detail = curationListMapper.findCurationListDetail(memberId, id);
         if (detail == null) {
             throw new BusinessException(
                     ErrorCode.CURATION_LIST_NOT_FOUND, "존재하지 않는 큐레이션 리스트입니다. id=" + id);
         }
         return detail;
+    }
+
+    public void saveCurationList(Long memberId, int id) {
+        if (!curationListMapper.existsById(id)) {
+            throw new BusinessException(
+                    ErrorCode.CURATION_LIST_NOT_FOUND, "존재하지 않는 큐레이션 리스트입니다. id=" + id);
+        }
+        curationListMapper.insertCurationListSave(memberId, id);
+    }
+
+    public void unsaveCurationList(Long memberId, int id) {
+        curationListMapper.deleteCurationListSave(memberId, id);
     }
 }

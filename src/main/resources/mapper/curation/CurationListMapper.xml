@@ -106,6 +106,7 @@
         <result column="created_at" property="createdAt"/>
         <result column="tag_names" property="tagNames"
                 typeHandler="io.github.jinb7.gamecuration.global.mybatis.StringListTypeHandler"/>
+        <result column="saved"   property="saved"/>
         <collection property="games"
                     ofType="io.github.jinb7.gamecuration.domain.curation.dto.CurationListItemResponse"
                     notNullColumn="app_id">
@@ -127,7 +128,11 @@
                (SELECT array_agg(t.name)
                   FROM curation_list_tag clt
                   JOIN tags t ON t.id = clt.tag_id
-                 WHERE clt.list_id = cl.id) AS tag_names
+                 WHERE clt.list_id = cl.id) AS tag_names,
+               EXISTS (SELECT 1
+                         FROM curation_list_save cls
+                        WHERE cls.member_id = #{memberId}
+                          AND cls.list_id = cl.id) AS saved
         FROM curation_list cl
         LEFT JOIN curation_list_item cli ON cli.list_id = cl.id
         LEFT JOIN games g                ON g.app_id = cli.app_id
@@ -135,5 +140,21 @@
         WHERE cl.id = #{id}
         ORDER BY cli.sort_order
     </select>
+
+    <select id="existsById" resultType="boolean">
+        SELECT EXISTS (SELECT 1 FROM curation_list WHERE id = #{id})
+    </select>
+
+    <insert id="insertCurationListSave">
+        INSERT INTO curation_list_save (member_id, list_id)
+        VALUES (#{memberId}, #{listId})
+        ON CONFLICT DO NOTHING
+    </insert>
+
+    <delete id="deleteCurationListSave">
+        DELETE FROM curation_list_save
+         WHERE member_id = #{memberId}
+           AND list_id = #{listId}
+    </delete>
 
 </mapper>

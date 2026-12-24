@@ -20,5 +20,11 @@ public interface CurationListMapper {
                                                                 @Param("size") int size,
                                                                 @Param("tagIds") List<Integer> tagIds);
 
-    CurationListDetailResponse findCurationListDetail(@Param("id") int id);
+    CurationListDetailResponse findCurationListDetail(@Param("memberId") Long memberId, @Param("id") int id);
+
+    boolean existsById(@Param("id") int id);
+
+    int insertCurationListSave(@Param("memberId") Long memberId, @Param("listId") int listId);
+
+    int deleteCurationListSave(@Param("memberId") Long memberId, @Param("listId") int listId);
 }

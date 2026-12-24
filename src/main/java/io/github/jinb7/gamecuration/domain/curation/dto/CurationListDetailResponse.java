@@ -14,4 +14,5 @@ public class CurationListDetailResponse {
     private OffsetDateTime createdAt;
     private List<String> tagNames;
     private List<CurationListItemResponse> games;
+    private boolean saved;
 }

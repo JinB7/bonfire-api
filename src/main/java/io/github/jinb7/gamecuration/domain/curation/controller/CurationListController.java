@@ -37,7 +37,22 @@ public class CurationListController {
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<CurationListDetailResponse> getCurationListDetail(@PathVariable int id) {
-        return ApiResponse.ok(curationListService.getCurationListDetail(id));
+    public ApiResponse<CurationListDetailResponse> getCurationListDetail(@AuthenticationPrincipal Jwt jwt, @PathVariable int id) {
+        Long memberId = jwt != null ? Long.valueOf(jwt.getSubject()) : null;
+        return ApiResponse.ok(curationListService.getCurationListDetail(memberId, id));
+    }
+
+    @PostMapping("/{id}/save")
+    public ApiResponse<Void> saveCurationList(@AuthenticationPrincipal Jwt jwt, @PathVariable int id) {
+        Long memberId = Long.valueOf(jwt.getSubject());
+        curationListService.saveCurationList(memberId, id);
+        return ApiResponse.ok(null);
+    }
+
+    @DeleteMapping("/{id}/save")
+    public ApiResponse<Void> unsaveCurationList(@AuthenticationPrincipal Jwt jwt, @PathVariable int id) {
+        Long memberId = Long.valueOf(jwt.getSubject());
+        curationListService.unsaveCurationList(memberId, id);
+        return ApiResponse.ok(null);
     }
 }
