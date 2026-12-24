@@ -31,7 +31,8 @@ public class TokenCookieProvider {
 
     // 로그인·재발급 시: 토큰 쿠키 2개 심기
     public void addTokenCookies(HttpServletResponse response, String accessToken, String refreshToken) {
-        addCookie(response, ACCESS_TOKEN_COOKIE, accessToken, ACCESS_TOKEN_PATH, jwtProperties.accessTokenExpiration());
+        // 만료된 토큰도 서버로 보내야 401 → 재발급이 되므로 쿠키는 refresh token만큼 유지
+        addCookie(response, ACCESS_TOKEN_COOKIE, accessToken, ACCESS_TOKEN_PATH, jwtProperties.refreshTokenExpiration());
         addCookie(response, REFRESH_TOKEN_COOKIE, refreshToken, REFRESH_TOKEN_PATH, jwtProperties.refreshTokenExpiration());
     }
 
@@ -39,6 +40,11 @@ public class TokenCookieProvider {
     public void deleteTokenCookies(HttpServletResponse response) {
         addCookie(response, ACCESS_TOKEN_COOKIE, "", ACCESS_TOKEN_PATH, Duration.ZERO);
         addCookie(response, REFRESH_TOKEN_COOKIE, "", REFRESH_TOKEN_PATH, Duration.ZERO);
+    }
+
+    // 재발급 실패 시: refresh token은 다른 탭이 새로 받은 것일 수 있어 남겨둠
+    public void deleteAccessTokenCookie(HttpServletResponse response) {
+        addCookie(response, ACCESS_TOKEN_COOKIE, "", ACCESS_TOKEN_PATH, Duration.ZERO);
     }
 
     private void addCookie(HttpServletResponse response, String name, String value, String path, Duration maxAge) {

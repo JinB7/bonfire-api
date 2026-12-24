@@ -27,16 +27,22 @@ public class AuthController {
     public ApiResponse<Void> refresh(
             @CookieValue(name = TokenCookieProvider.REFRESH_TOKEN_COOKIE, required = false) String refreshToken,
             HttpServletResponse response) {
-        // 쿠키가 없거나 만료돼 브라우저가 지운 경우
-        if (refreshToken == null) {
-            throw new BusinessException(ErrorCode.INVALID_REFRESH_TOKEN);
+        try {
+            // 쿠키가 없거나 만료돼 브라우저가 지운 경우
+            if (refreshToken == null) {
+                throw new BusinessException(ErrorCode.INVALID_REFRESH_TOKEN);
+            }
+
+            RefreshTokenService.RotatedToken rotatedToken = refreshTokenService.rotate(refreshToken);
+            String accessToken = jwtTokenProvider.createAccessToken(rotatedToken.memberId());
+            tokenCookieProvider.addTokenCookies(response, accessToken, rotatedToken.refreshToken());
+
+            return ApiResponse.ok(null);
+        } catch (BusinessException e) {
+            // 만료된 토큰이 계속 전송되지 않도록 쿠키 삭제
+            tokenCookieProvider.deleteAccessTokenCookie(response);
+            throw e;
         }
-
-        RefreshTokenService.RotatedToken rotatedToken = refreshTokenService.rotate(refreshToken);
-        String accessToken = jwtTokenProvider.createAccessToken(rotatedToken.memberId());
-        tokenCookieProvider.addTokenCookies(response, accessToken, rotatedToken.refreshToken());
-
-        return ApiResponse.ok(null);
     }
 
     // 로그아웃: 현재 기기의 refresh token을 삭제하고 쿠키 제거
