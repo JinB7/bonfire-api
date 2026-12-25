@@ -3,6 +3,7 @@ package io.github.jinb7.gamecuration.domain.curation.controller;
 import io.github.jinb7.gamecuration.domain.curation.dto.CurationListCreateRequest;
 import io.github.jinb7.gamecuration.domain.curation.dto.CurationListDetailResponse;
 import io.github.jinb7.gamecuration.domain.curation.dto.CurationListSummaryResponse;
+import io.github.jinb7.gamecuration.domain.curation.dto.CurationListUpdateRequest;
 import io.github.jinb7.gamecuration.domain.curation.service.CurationListService;
 import io.github.jinb7.gamecuration.global.common.ApiResponse;
 import io.github.jinb7.gamecuration.global.common.CursorPageResponse;
@@ -53,6 +54,16 @@ public class CurationListController {
     public ApiResponse<Void> unsaveCurationList(@AuthenticationPrincipal Jwt jwt, @PathVariable int id) {
         Long memberId = Long.valueOf(jwt.getSubject());
         curationListService.unsaveCurationList(memberId, id);
+        return ApiResponse.ok(null);
+    }
+
+    @PutMapping("/{id}")
+    public ApiResponse<Void> updateCurationList(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable int id,
+            @Valid @RequestBody CurationListUpdateRequest request) {
+        Long memberId = Long.valueOf(jwt.getSubject());
+        curationListService.updateCurationList(memberId, id, request);
         return ApiResponse.ok(null);
     }
 }

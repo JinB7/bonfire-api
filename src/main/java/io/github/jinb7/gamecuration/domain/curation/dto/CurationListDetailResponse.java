@@ -13,6 +13,7 @@ public class CurationListDetailResponse {
     private String intro;
     private OffsetDateTime createdAt;
     private List<String> tagNames;
+    private List<Integer> tagIds;
     private List<CurationListItemResponse> games;
     private boolean saved;
 }

@@ -66,4 +66,26 @@ public class CurationListService {
     public void unsaveCurationList(Long memberId, int id) {
         curationListMapper.deleteCurationListSave(memberId, id);
     }
+
+    @Transactional
+    public void updateCurationList(Long memberId, int id, CurationListUpdateRequest request) {
+        int updated = curationListMapper.updateCurationList(memberId, id, request.title(), request.intro());
+        // 0건이면 리스트가 없거나 작성자가 아님
+        if (updated == 0) {
+            if (!curationListMapper.existsById(id)) {
+                throw new BusinessException(
+                        ErrorCode.CURATION_LIST_NOT_FOUND, "존재하지 않는 큐레이션 리스트입니다. id=" + id);
+            }
+            throw new BusinessException(ErrorCode.CURATION_LIST_FORBIDDEN);
+        }
+
+        curationListMapper.deleteCurationListTags(id);
+        curationListMapper.insertCurationListTags(id, request.tagIds());
+
+        List<CurationListItem> items = request.games().stream()
+                .map(game -> new CurationListItem(id, game.appId(), game.comment(), game.sortOrder()))
+                .toList();
+        curationListMapper.deleteCurationListItems(id);
+        curationListMapper.insertCurationListItems(items);
+    }
 }

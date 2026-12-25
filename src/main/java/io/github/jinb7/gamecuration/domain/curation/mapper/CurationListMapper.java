@@ -14,6 +14,7 @@ public interface CurationListMapper {
     int insertCurationList(CurationList list);
     int insertCurationListTags(@Param("listId") Integer listId,
                                @Param("tagIds") List<Integer> tagIds);
+
     int insertCurationListItems(@Param("items") List<CurationListItem> items);
 
     List<CurationListSummaryResponse> findCurationListSummaries(@Param("cursorId") Integer cursorId,
@@ -27,4 +28,14 @@ public interface CurationListMapper {
     int insertCurationListSave(@Param("memberId") Long memberId, @Param("listId") int listId);
 
     int deleteCurationListSave(@Param("memberId") Long memberId, @Param("listId") int listId);
+
+    int updateCurationList(@Param("memberId") Long memberId,
+                           @Param("id") int id,
+                           @Param("title") String title,
+                           @Param("intro") String intro);
+
+    int deleteCurationListTags(@Param("listId") Integer listId);
+
+    int deleteCurationListItems(@Param("listId") Integer listId);
+
 }
