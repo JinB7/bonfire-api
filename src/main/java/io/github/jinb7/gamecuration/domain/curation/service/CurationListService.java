@@ -101,4 +101,8 @@ public class CurationListService {
         }
     }
 
+    public List<CurationListSummaryResponse> getMyCurationLists(Long memberId) {
+        return curationListMapper.findCurationListSummariesByMemberId(memberId);
+    }
+
 }

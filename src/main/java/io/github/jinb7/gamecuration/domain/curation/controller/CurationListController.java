@@ -76,4 +76,10 @@ public class CurationListController {
         return ApiResponse.ok(null);
     }
 
+    @GetMapping("/me")
+    public ApiResponse<List<CurationListSummaryResponse>> getMyCurationLists(
+            @AuthenticationPrincipal Jwt jwt) {
+        Long memberId = Long.valueOf(jwt.getSubject());
+        return ApiResponse.ok(curationListService.getMyCurationLists(memberId));
+    }
 }
