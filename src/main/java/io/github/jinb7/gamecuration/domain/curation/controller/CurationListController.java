@@ -66,4 +66,14 @@ public class CurationListController {
         curationListService.updateCurationList(memberId, id, request);
         return ApiResponse.ok(null);
     }
+
+    @DeleteMapping("/{id}")
+    public ApiResponse<Void> deleteCurationList(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable int id) {
+        Long memberId = Long.valueOf(jwt.getSubject());
+        curationListService.deleteCurationList(memberId, id);
+        return ApiResponse.ok(null);
+    }
+
 }

@@ -88,4 +88,17 @@ public class CurationListService {
         curationListMapper.deleteCurationListItems(id);
         curationListMapper.insertCurationListItems(items);
     }
+
+    public void deleteCurationList(Long memberId, int id) {
+        int deleted = curationListMapper.deleteCurationList(memberId, id);
+        // 0건이면 리스트가 없거나 작성자가 아님
+        if (deleted == 0) {
+            if (!curationListMapper.existsById(id)) {
+                throw new BusinessException(
+                        ErrorCode.CURATION_LIST_NOT_FOUND, "존재하지 않는 큐레이션 리스트입니다. id=" + id);
+            }
+            throw new BusinessException(ErrorCode.CURATION_LIST_FORBIDDEN);
+        }
+    }
+
 }

@@ -181,4 +181,10 @@
          WHERE list_id = #{listId}
     </delete>
 
+
+    <delete id="deleteCurationList">
+        DELETE FROM curation_list
+         WHERE id = #{id}
+           AND member_id =#{memberId}
+    </delete>
 </mapper>

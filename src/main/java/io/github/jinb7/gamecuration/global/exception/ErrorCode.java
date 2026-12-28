@@ -21,8 +21,8 @@ public enum ErrorCode {
     // 큐레이션
     // 존재하지 않는 id로 큐레이션 리스트 상세 조회
     CURATION_LIST_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 큐레이션 리스트입니다."),
-    // 작성자가 아닌 회원이 큐레이션 리스트 수정 (비회원이 만든 리스트 포함)
-    CURATION_LIST_FORBIDDEN(HttpStatus.FORBIDDEN, "큐레이션 리스트를 수정할 권한이 없습니다."),
+    // 작성자가 아닌 회원이 큐레이션 리스트 수정·삭제 (비회원이 만든 리스트 포함)
+    CURATION_LIST_FORBIDDEN(HttpStatus.FORBIDDEN, "큐레이션 리스트에 대한 권한이 없습니다."),
 
     // 회원
     // 토큰은 유효하지만 회원이 존재하지 않음 (탈퇴 등)
