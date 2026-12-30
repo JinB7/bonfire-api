@@ -41,4 +41,6 @@ public interface CurationListMapper {
     int deleteCurationList(@Param("memberId") Long memberId, @Param("id") Integer id);
 
     List<CurationListSummaryResponse> findCurationListSummariesByMemberId(@Param("memberId") Long memberId);
+
+    List<CurationListSummaryResponse> findSavedCurationListSummariesByMemberId(@Param("memberId") Long memberId);
 }

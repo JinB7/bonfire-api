@@ -105,9 +105,19 @@
     <select id="findCurationListSummariesByMemberId" resultMap="curationListSummaryMap">
         SELECT
             <include refid="curationListSummaryColumns"/>
-        FROM curation_list cl
-        WHERE cl.member_id = #{memberId}
-        ORDER BY cl.created_at DESC, cl.id DESC
+          FROM curation_list cl
+         WHERE cl.member_id = #{memberId}
+         ORDER BY cl.created_at DESC, cl.id DESC
+    </select>
+
+    <select id="findSavedCurationListSummariesByMemberId" resultMap="curationListSummaryMap">
+        SELECT
+            <include refid="curationListSummaryColumns"/>
+          FROM curation_list cl
+          JOIN curation_list_save cls
+            ON cls.list_id = cl.id
+         WHERE cls.member_id = #{memberId}
+         ORDER BY cls.created_at DESC, cl.id DESC
     </select>
 
     <resultMap id="curationListDetailMap"

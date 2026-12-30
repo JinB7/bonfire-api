@@ -41,7 +41,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/**").permitAll()
                         // 내 정보·내 큐레이션 조회는 GET이지만 로그인 필요 (아래 GET 허용보다 먼저 검사)
                         .requestMatchers("/api/v1/members/me").authenticated()
-                        .requestMatchers("/api/v1/curation-lists/me").authenticated()
+                        .requestMatchers("/api/v1/curation-lists/me/**").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/v1/**").permitAll()
                         // 큐레이션 생성은 비회원도 가능
                         .requestMatchers(HttpMethod.POST, "/api/v1/curation-lists").permitAll()
