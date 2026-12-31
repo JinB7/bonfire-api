@@ -16,4 +16,5 @@ public class CurationListDetailResponse {
     private List<Integer> tagIds;
     private List<CurationListItemResponse> games;
     private boolean saved;
+    private int saveCount;
 }

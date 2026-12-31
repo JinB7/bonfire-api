@@ -36,6 +36,7 @@
                  typeHandler="io.github.jinb7.gamecuration.global.mybatis.StringListTypeHandler"/>
             <arg column="tag_names" javaType="list"
                  typeHandler="io.github.jinb7.gamecuration.global.mybatis.StringListTypeHandler"/>
+            <arg column="save_count" javaType="_int"/>
         </constructor>
     </resultMap>
 
@@ -60,7 +61,10 @@
         (SELECT array_agg(t.name)
            FROM curation_list_tag clt
            JOIN tags t ON t.id = clt.tag_id
-          WHERE clt.list_id = cl.id) AS tag_names
+          WHERE clt.list_id = cl.id) AS tag_names,
+        (SELECT COUNT(*)
+           FROM curation_list_save cls
+          WHERE cls.list_id = cl.id) AS save_count
     </sql>
 
     <select id="findCurationListSummaries" resultMap="curationListSummaryMap">
@@ -132,6 +136,7 @@
         <result column="tag_ids" property="tagIds"
                 typeHandler="io.github.jinb7.gamecuration.global.mybatis.IntegerListTypeHandler"/>
         <result column="saved"   property="saved"/>
+        <result column="save_count" property="saveCount"/>
         <collection property="games"
                     ofType="io.github.jinb7.gamecuration.domain.curation.dto.CurationListItemResponse"
                     notNullColumn="app_id">
@@ -160,7 +165,10 @@
                EXISTS (SELECT 1
                          FROM curation_list_save cls
                         WHERE cls.member_id = #{memberId}
-                          AND cls.list_id = cl.id) AS saved
+                          AND cls.list_id = cl.id) AS saved,
+               (SELECT COUNT(*)
+                  FROM curation_list_save cls
+                 WHERE cls.list_id = cl.id) AS save_count
         FROM curation_list cl
         LEFT JOIN curation_list_item cli ON cli.list_id = cl.id
         LEFT JOIN games g                ON g.app_id = cli.app_id

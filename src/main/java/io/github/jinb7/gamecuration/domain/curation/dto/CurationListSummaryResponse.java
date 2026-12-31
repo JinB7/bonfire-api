@@ -9,7 +9,8 @@ public record CurationListSummaryResponse(
         int gameCount,
         String headerImageUrl,
         List<String> previewGameNames,
-        List<String> tagNames
+        List<String> tagNames,
+        int saveCount
 ) {
     public CurationListSummaryResponse {
         previewGameNames = previewGameNames == null ? List.of() : previewGameNames;
